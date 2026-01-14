@@ -9,6 +9,33 @@ export const getObat = async (req, res) => {
   }
 };
 
+export const tambahobat = async (req, res) => {
+  try {
+    await Obat.create(req.body);
+    res.status(201).json({ msg: "Obat berhasil ditambahkan" });
+  } catch (error) {
+    res.status(400).json({ msg: error.message });
+  }
+};
+
+export const updateobat = async (req, res) => {
+  try {
+    await Obat.update(req.body, { where: { sn: req.params.sn } });
+    res.status(200).json({ msg: "Obat berhasil diupdate" });
+  } catch (error) {
+    res.status(400).json({ msg: error.message });
+  }
+};
+
+export const deleteobat = async (req, res) => {
+  try {
+    await Obat.destroy({ where: { sn: req.params.sn } });
+    res.status(200).json({ msg: "Obat berhasil dihapus" });
+  } catch (error) {
+    res.status(400).json({ msg: error.message });
+  }
+};
+
 
 // export const Register = async (req, res) => {
 //   const { name, email, password, confPassword } = req.body;

@@ -1,7 +1,7 @@
 
 import { Sequelize } from "sequelize";
 
-const db = new Sequelize('proyekkel7', 'root', '', {
+const db = new Sequelize('apotek', 'root', '', {
   host: 'localhost',
   dialect: 'mysql',
 });

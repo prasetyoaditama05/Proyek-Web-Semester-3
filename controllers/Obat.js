@@ -10,6 +10,8 @@ export const getObat = async (req, res) => {
 };
 
 export const tambahobat = async (req, res) => {
+  const { sn } = req.body;
+  if (!sn) return res.status(400).json({ msg: "SN tidak boleh kosong" });
   try {
     await Obat.create(req.body);
     res.status(201).json({ msg: "Obat berhasil ditambahkan" });
@@ -37,19 +39,3 @@ export const deleteobat = async (req, res) => {
 };
 
 
-// export const Register = async (req, res) => {
-//   const { name, email, password, confPassword } = req.body;
-//     if (password !== confPassword) return res.status(400).json({ msg: "Password dan Confirm Password tidak sesuai" });
-//     const salt = await bcrypt.genSalt();
-//     const hashPassword = await bcrypt.hash(password, 10);
-//     try {
-//         await Users.create({
-//             name: name,
-//             email: email,
-//             password: hashPassword
-//         });
-//         res.status(200).json({ msg: "Register Berhasil" });
-//     } catch (error) {
-//         res.status(400).json({ msg: error.message });
-//     }
-// };
